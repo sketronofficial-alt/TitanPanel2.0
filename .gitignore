@@ -1,0 +1,48 @@
+```
+# Dependencies
+node_modules/
+# Build artifacts
+dist/
+build/
+target/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+# Environment variables
+.env
+.env.local
+*.env.*
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+# Logs
+*.log
+# Temp files
+*.tmp
+Thumbs.db
+.DS_Store
+# Coverage
+coverage/
+htmlcov/
+.coverage
+# MyPy
+.mypy_cache/
+# PyTest
+.pytest_cache/
+# Mobile app specific
+mobile-app/node_modules/
+mobile-app/dist/
+mobile-app/build/
+# Web panel specific
+web-panel/dist/
+web-panel/build/
+```

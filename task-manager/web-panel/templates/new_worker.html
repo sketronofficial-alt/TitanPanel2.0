@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Новый работник - Панель Владельца{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="page-header">
+        <h1>👤 Добавить нового работника</h1>
+        <a href="{{ url_for('workers') }}" class="btn btn-outline">← Назад к работникам</a>
+    </div>
+    
+    <div class="form-container">
+        <form action="{{ url_for('add_worker_api') }}" method="POST" class="worker-form">
+            <div class="form-group">
+                <label for="name">Имя работника *</label>
+                <input type="text" id="name" name="name" required placeholder="Например: Иван Петров">
+            </div>
+            
+            <div class="form-info">
+                <p>ℹ️ Работник сможет войти в мобильное приложение под этим именем и видеть доступные задания.</p>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">Добавить работника</button>
+                <a href="{{ url_for('workers') }}" class="btn btn-outline">Отмена</a>
+            </div>
+        </form>
+        
+        {% if workers %}
+        <div class="existing-workers">
+            <h3>Уже добавленные работники:</h3>
+            <ul class="workers-list-simple">
+                {% for worker in workers %}
+                <li>{{ worker }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

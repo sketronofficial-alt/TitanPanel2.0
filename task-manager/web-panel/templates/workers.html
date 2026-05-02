@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Работники - Панель Владельца{% endblock %}
+
+{% block content %}
+<div class="workers-page">
+    <div class="page-header">
+        <h1>👥 Работники</h1>
+        <a href="{{ url_for('new_worker_page') }}" class="btn btn-primary">➕ Добавить работника</a>
+    </div>
+    
+    {% if workers %}
+    <div class="workers-grid">
+        {% for worker in workers %}
+        <div class="worker-card-detailed">
+            <div class="worker-header">
+                <div class="worker-avatar-large">👤</div>
+                <h3>{{ worker.name }}</h3>
+            </div>
+            <div class="worker-stats">
+                <div class="worker-stat">
+                    <span class="stat-value">{{ worker.active_tasks }}</span>
+                    <span class="stat-label">В работе</span>
+                </div>
+                <div class="worker-stat">
+                    <span class="stat-value">{{ worker.completed_tasks }}</span>
+                    <span class="stat-label">Выполнено</span>
+                </div>
+            </div>
+            <div class="worker-actions">
+                <a href="{{ url_for('tasks') }}?worker={{ worker.name }}" class="btn btn-sm btn-outline">Задания</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 Работников пока нет</p>
+        <a href="{{ url_for('new_worker_page') }}" class="btn btn-primary">Добавить первого работника</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
