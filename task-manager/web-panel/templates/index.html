@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Панель Владельца{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>📊 Панель управления</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-info">
+                <h3>{{ stats.total_tasks }}</h3>
+                <p>Всего заданий</p>
+            </div>
+        </div>
+        
+        <div class="stat-card available">
+            <div class="stat-icon">🟢</div>
+            <div class="stat-info">
+                <h3>{{ stats.available_tasks }}</h3>
+                <p>Доступно</p>
+            </div>
+        </div>
+        
+        <div class="stat-card assigned">
+            <div class="stat-icon">🔵</div>
+            <div class="stat-info">
+                <h3>{{ stats.assigned_tasks }}</h3>
+                <p>В работе</p>
+            </div>
+        </div>
+        
+        <div class="stat-card completed">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <h3>{{ stats.completed_tasks }}</h3>
+                <p>Выполнено</p>
+            </div>
+        </div>
+        
+        <div class="stat-card workers">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3>{{ stats.total_workers }}</h3>
+                <p>Работников</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-actions">
+        <h2>Быстрые действия</h2>
+        <div class="action-buttons">
+            <a href="{{ url_for('new_task_page') }}" class="btn btn-primary">➕ Создать задание</a>
+            <a href="{{ url_for('new_worker_page') }}" class="btn btn-secondary">👤 Добавить работника</a>
+            <a href="{{ url_for('tasks') }}" class="btn btn-outline">📋 Все задания</a>
+            <a href="{{ url_for('workers') }}" class="btn btn-outline">👥 Работники</a>
+        </div>
+    </div>
+    
+    {% if tasks %}
+    <div class="recent-tasks">
+        <h2>Последние задания</h2>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Вознаграждение</th>
+                        <th>Статус</th>
+                        <th>Работник</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks[-5:]|reverse %}
+                    <tr>
+                        <td>#{{ task.task_id }}</td>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.reward }} ₽</td>
+                        <td>
+                            <span class="status-badge status-{{ task.status }}">
+                                {% if task.status == 'available' %}доступно
+                                {% elif task.status == 'assigned' %}в работе
+                                {% else %}выполнено{% endif %}
+                            </span>
+                        </td>
+                        <td>{{ task.assigned_to or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if workers %}
+    <div class="workers-list">
+        <h2>Ваши работники</h2>
+        <div class="workers-grid">
+            {% for worker in workers %}
+            <div class="worker-card">
+                <div class="worker-avatar">👤</div>
+                <h4>{{ worker }}</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Новое задание - Панель Владельца{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="page-header">
+        <h1>➕ Создать новое задание</h1>
+        <a href="{{ url_for('tasks') }}" class="btn btn-outline">← Назад к заданиям</a>
+    </div>
+    
+    <div class="form-container">
+        <form action="{{ url_for('create_task_api') }}" method="POST" class="task-form">
+            <div class="form-group">
+                <label for="title">Название задания *</label>
+                <input type="text" id="title" name="title" required placeholder="Например: Убрать склад">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Описание</label>
+                <textarea id="description" name="description" rows="4" placeholder="Подробное описание задания..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="reward">Вознаграждение (руб) *</label>
+                <input type="number" id="reward" name="reward" required min="0" step="0.01" placeholder="1000">
+            </div>
+            
+            <div class="form-group">
+                <label for="assign_to">Назначить работнику (опционально)</label>
+                <select id="assign_to" name="assign_to">
+                    <option value="">-- Не назначать (будет доступно всем) --</option>
+                    {% for worker in workers %}
+                    <option value="{{ worker }}">{{ worker }}</option>
+                    {% endfor %}
+                </select>
+                <small>Если не выбрать, задание будет доступно всем работникам</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">Создать задание</button>
+                <a href="{{ url_for('tasks') }}" class="btn btn-outline">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
